@@ -1,0 +1,21 @@
+{
+  "appId": "com.inkforge.app",
+  "productName": "墨工坊",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "win": {
+    "target": "dir",
+    "sign": false,
+    "signingHashAlgorithms": []
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "shortcutName": "墨工坊"
+  }
+}

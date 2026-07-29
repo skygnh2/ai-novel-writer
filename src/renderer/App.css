@@ -1,0 +1,259 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Top Menu Bar ── */
+.topbar {
+  height: 44px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar-brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent-light);
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-brand .logo {
+  font-size: 18px;
+}
+
+.topbar-menu {
+  display: flex;
+  gap: 2px;
+}
+
+.topbar-menu-item-wrapper {
+  position: relative;
+}
+
+.topbar-menu-item {
+  position: relative;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: all 0.15s;
+}
+
+.topbar-menu-item:hover,
+.topbar-menu-item.active {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+/* Dropdown Menu */
+.topbar-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 160px;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  animation: dropdownFadeIn 0.12s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.topbar-dropdown-item,
+.dropdown-item {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background 0.1s;
+  white-space: nowrap;
+}
+
+.topbar-dropdown-item:hover,
+.dropdown-item:hover {
+  background: var(--bg-hover);
+}
+
+.dropdown-item.disabled {
+  color: var(--text-dim);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dropdown-item.disabled:hover {
+  background: transparent;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 8px;
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+.topbar-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  transition: all 0.15s;
+}
+
+.topbar-btn:hover {
+  background: var(--accent-light);
+}
+
+.topbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.topbar-btn-outline {
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+}
+
+.topbar-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+/* ── Main Content Area ── */
+.main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── Bottom Log ── */
+.bottom-log {
+  height: 110px;
+  background: var(--bg-input);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.log-header {
+  padding: 5px 14px;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.log-header .log-count {
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.log-header .clear-btn {
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--text-dim);
+  transition: color 0.15s;
+}
+
+.log-header .clear-btn:hover {
+  color: var(--accent-light);
+}
+
+.log-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.log-empty {
+  color: var(--text-dim);
+  opacity: 0.5;
+  padding: 8px 0;
+}
+
+.log-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1px 0;
+  white-space: nowrap;
+}
+
+.log-time {
+  color: var(--text-dim);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.log-icon {
+  flex-shrink: 0;
+}
+
+.log-source {
+  color: var(--accent);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.log-message {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Log level colors */
+.log-entry.log-info .log-message {
+  color: var(--text-dim);
+}
+
+.log-entry.log-warn .log-message {
+  color: var(--yellow);
+}
+
+.log-entry.log-error .log-message {
+  color: var(--red);
+}
+
+.log-entry.log-success .log-message {
+  color: var(--green);
+}
